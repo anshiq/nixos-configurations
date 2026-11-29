@@ -137,6 +137,7 @@ in
       pin
       dnd
       screen-share
+      game-mode
       float-terminal
     ])
     ++ (with pkgs; [

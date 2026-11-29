@@ -182,4 +182,27 @@ rec {
     name = "screen-share";
     runtimeInputs = base ++ [ pkgs.pipewire ];
   };
+
+  # Root half of game mode, only ever run through pkexec (polkit action
+  # org.nixos.game-mode in ../game-mode.nix, which pins this exact store path).
+  game-mode-system = mk {
+    name = "game-mode-system";
+    runtimeInputs = base ++ [
+      pkgs.systemd
+      pkgs.gnugrep
+    ];
+  };
+
+  game-mode = mk {
+    name = "game-mode";
+    runtimeInputs = base ++ [
+      pkgs.systemd
+      pkgs.gnugrep
+      pkgs.hyprland # hyprctl: animations / blur / shadow / ANR dialog
+      pkgs.docker-client # talks to the rootless daemon via DOCKER_HOST
+    ];
+    preamble = ''
+      system_helper=${game-mode-system}/bin/game-mode-system
+    '';
+  };
 }

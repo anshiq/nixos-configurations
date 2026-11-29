@@ -7,6 +7,8 @@
 // in through the environment that module sets:
 //   GREETER_USER                login name to authenticate (editable on screen)
 //   GREETER_SESSION_CMD         command that starts the desktop session
+//   GREETER_ROOT_SESSION_CMD    command run instead when `root` logs in (a
+//                               login shell on the text console)
 //   GREETER_SHARED_DIR          where greeter-sync publishes theme.json + wallpaper
 //   GREETER_FALLBACK_WALLPAPER  wallpaper used when nothing has been published yet
 //   GREETER_SYSTEMCTL           systemctl used by the Restart / Shut down buttons
@@ -32,6 +34,7 @@ ShellRoot {
     readonly property string fallbackWallpaper: Quickshell.env("GREETER_FALLBACK_WALLPAPER") || ""
     readonly property string systemctl: Quickshell.env("GREETER_SYSTEMCTL") || "systemctl"
     readonly property var sessionCommand: (Quickshell.env("GREETER_SESSION_CMD") || "uwsm start hyprland-uwsm.desktop").split(" ").filter(s => s.length > 0)
+    readonly property var rootSessionCommand: (Quickshell.env("GREETER_ROOT_SESSION_CMD") || "bash --login").split(" ").filter(s => s.length > 0)
 
     property string user: Quickshell.env("GREETER_USER") || ""
     property bool editingUser: user === ""
@@ -114,7 +117,12 @@ ShellRoot {
         function onReadyToLaunch() {
             // quit=true: the greeter exits, which is the signal for greetd to
             // start the session it was just handed.
-            Greetd.launch(root.sessionCommand, [], true);
+            // root gets a shell on the text console, not the desktop: uwsm
+            // refuses to run as root and root has no Hyprland config.
+            if (root.user === "root")
+                Greetd.launch(root.rootSessionCommand, ["TERM=linux"], true);
+            else
+                Greetd.launch(root.sessionCommand, [], true);
         }
     }
 
@@ -235,6 +243,9 @@ ShellRoot {
                         onClicked: {
                             root.editingUser = true;
                             userField.forceActiveFocus();
+                            // Typing replaces the old name; with the cursor
+                            // left at the end, "root" became "nixosroot".
+                            userField.selectAll();
                         }
                     }
                 }

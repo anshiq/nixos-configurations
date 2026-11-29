@@ -1,13 +1,13 @@
 # Settings app
 
 One window for the everyday settings: **Wi-Fi, Bluetooth, Sound, Display, Power,
-Capture, Appearance, Lock screen, Services, Dev servers, Credentials**. A standalone Quickshell config (its own process and
+Capture, Appearance, Lock screen, Services, Dev servers, Credentials, Game mode**. A standalone Quickshell config (its own process and
 window), not a panel in the bar's shell - a bug here cannot take down the bar or
 the lock screen.
 
 Open it with `SUPER+I`, from the launcher ("Settings"), or `settings-app [page]`
 (`wifi | bluetooth | sound | display | power | capture | appearance | lockscreen |
-services | devservers | credentials`). A second launch switches the open window to
+services | devservers | credentials | gamemode`). A second launch switches the open window to
 that page (IPC target `settings`, function `open`) and focuses it instead of
 opening another.
 
@@ -73,6 +73,15 @@ Hyprland rule) needs `nixos-rebuild switch`.
   the slot in force marked). Applies with `theme-switch <name> | toggle | next`;
   "Follow schedule" runs `theme-switch` with no argument. Themes are defined in
   `themes/*.nix`; a manual pick lasts until the next scheduled switch.
+- **Game mode** - `game-mode status --json` / `preview --json` on open and
+  after each action, `game-mode on [--freeze UNIT]... | off` from the switch.
+  The root half (CPU governor, maintenance timers; the GPU stays on auto) is
+  `game-mode-system` run through pkexec (polkit action `org.nixos.game-mode`,
+  `../game-mode.nix`), so turning it on shows the polkit password dialog; the
+  rest (Docker containers + daemon, background user services, Hyprland
+  animations, apps ticked for freezing) needs no root. Everything is recorded in
+  `$XDG_RUNTIME_DIR/game-mode.json` / `/run/game-mode/` and restored on off; a
+  reboot or logout resets it all.
 - **Services / Dev servers / Credentials** - `pages/ServicesPage.qml`,
   `pages/DevServicesPage.qml`, `pages/CredentialsPage.qml` (separate module).
 - **Lock screen** - writes `~/.local/state/desktop/lockscreen.json`

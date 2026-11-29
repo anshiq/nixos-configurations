@@ -1,5 +1,5 @@
 # Desktop settings app: Wi-Fi, Bluetooth, Sound, Display, Power, Capture,
-# Appearance, Lock screen, Services, Dev servers, Credentials. The app itself is the standalone Quickshell config in
+# Appearance, Lock screen, Services, Dev servers, Credentials, Game mode. The app itself is the standalone Quickshell config in
 # ./settings-app/ (QML + a few helper scripts); this module only installs the
 # launcher, the desktop entry, and the live symlink to the checkout.
 #
@@ -36,7 +36,7 @@ let
     text = ''
       # settings-app [page]
       #   page: wifi bluetooth sound display power capture appearance
-      #         lockscreen services devservers credentials
+      #         lockscreen services devservers credentials gamemode
       dir="''${XDG_CONFIG_HOME:-$HOME/.config}/settings-app"
 
       # One window only: if it is already open, switch it to the requested
@@ -62,7 +62,7 @@ in
   xdg.desktopEntries.settings-app = {
     name = "Settings";
     genericName = "System Settings";
-    comment = "Wi-Fi, Bluetooth, sound, display, power, capture, appearance and services";
+    comment = "Wi-Fi, Bluetooth, sound, display, power, capture, appearance, services and game mode";
     exec = "settings-app";
     icon = "preferences-system";
     terminal = false;
@@ -70,7 +70,7 @@ in
       "Settings"
       "System"
     ];
-    settings.Keywords = "wifi;wi-fi;network;bluetooth;sound;audio;volume;brightness;display;battery;power;theme;wallpaper;lock;screenshot;screen recording;colour picker;color picker;services;docker;dev server;credentials;secrets;";
+    settings.Keywords = "wifi;wi-fi;network;bluetooth;sound;audio;volume;brightness;display;battery;power;theme;wallpaper;lock;screenshot;screen recording;colour picker;color picker;services;docker;dev server;credentials;secrets;game mode;gaming;performance;";
     actions = {
       wifi = {
         name = "Wi-Fi";
@@ -115,6 +115,10 @@ in
       credentials = {
         name = "Credentials";
         exec = "settings-app credentials";
+      };
+      gamemode = {
+        name = "Game mode";
+        exec = "settings-app gamemode";
       };
     };
   };

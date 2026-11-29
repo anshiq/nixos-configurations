@@ -5,8 +5,8 @@
 # (NixOS refuses to build until it is set - that is intentional, a wrong guess
 # here would leave the machine unbootable.)
 #
-# desktop/greeter and configuration.nix set `boot.loader.timeout = 0`, which on
-# GRUB hides the menu; hold Shift while booting to get it back.
+# configuration.nix sets `boot.loader.timeout = 1`: GRUB shows its menu for
+# 1s; any key stops the countdown.
 { ... }:
 
 {

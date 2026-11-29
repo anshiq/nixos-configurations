@@ -15,6 +15,7 @@
   imports = [
     ./desktop/system.nix
     ./desktop/greeter.nix
+    ./desktop/game-mode.nix
   ];
 
   ############################
@@ -29,9 +30,10 @@
   # Measured 2026-11-11 with systemd-analyze on a 2-core Ryzen 3 3250U laptop;
   # see the comments per item. (GPU-specific tuning lives in modules/hardware.)
 
-  # No boot menu wait (it cost 3-6s every boot). The menu is still reachable:
-  # hold Space while the machine powers on to pick an older generation.
-  boot.loader.timeout = 0;
+  # Boot menu (older generations to roll back to) shows for 1s; pressing any
+  # key stops the countdown. 0 hid it entirely (only Space at power-on showed
+  # it); the default 5s cost 3-6s every boot.
+  boot.loader.timeout = 1;
 
   # Quiet boot console: systemd/kernel/udev messages go to the journal only
   # (`journalctl -b`), not to the framebuffer console.
@@ -160,6 +162,9 @@
     initialPassword = "12345678";
 
   };
+  # Root keeps bash (not fish like `nixos`): for `sudo -i`, `su`, and the
+  # root console login on the greeter (desktop/greeter.nix).
+  users.users.root.shell = pkgs.bashInteractive;
   security.sudo.enable = true;
 
   ############################

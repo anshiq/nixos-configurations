@@ -109,6 +109,7 @@
     networkmanagerapplet
     vscode
     teams-for-linux
+    filezilla # FTP/SFTP client
     tigervnc
     xinit
 

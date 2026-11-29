@@ -1,12 +1,12 @@
 // Desktop settings app: Wi-Fi, Bluetooth, Sound, Display, Power, Capture,
-// Appearance, Lock screen, Services, Dev servers, Credentials. A standalone
+// Appearance, Lock screen, Services, Dev servers, Credentials, Game mode. A standalone
 // Quickshell config (its own process, its own window) rather than a panel
 // inside the bar's shell, so a bug here can never take the bar or - worse -
 // the lock screen down with it.
 //
 // Launch:  settings-app [page]        (see desktop/settings-app.nix)
 //   page = wifi | bluetooth | sound | display | power | capture | appearance
-//        | lockscreen | services | devservers | credentials
+//        | lockscreen | services | devservers | credentials | gamemode
 // Directly: quickshell -n -p /etc/nixos/desktop/settings-app
 // Switch page in a running window:
 //   quickshell ipc -p ~/.config/settings-app call settings open <page>
@@ -95,6 +95,13 @@ ShellRoot {
             icon: Icons.key,
             group: "",
             src: "pages/CredentialsPage.qml"
+        },
+        {
+            id: "gamemode",
+            title: "Game mode",
+            icon: Icons.gamepad,
+            group: "",
+            src: "pages/GameModePage.qml"
         }
     ]
 
