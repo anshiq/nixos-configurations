@@ -68,11 +68,17 @@ in
 {
   options.desktop.greeter.sessionCommand = lib.mkOption {
     type = lib.types.str;
-    default = "${config.programs.uwsm.package}/bin/uwsm start -e -D Hyprland hyprland.desktop";
+    # XDG_CURRENT_DESKTOP is "Hyprland:GNOME" on purpose: Electron/Chromium
+    # apps only pick the Secret Service (gnome-keyring) when they recognise
+    # the desktop, and otherwise warn "Your sign-in won't be saved on this
+    # device". They accept a colon-separated list and use the first name they
+    # know.
+    default = "${config.programs.uwsm.package}/bin/uwsm start -e -D Hyprland:GNOME hyprland.desktop";
     description = ''
       Command (split on spaces, no quoting) that greetd runs as the user after
-      a successful login. The default is what the "Hyprland (uwsm-managed)"
-      session entry executes.
+      a successful login. The default is the "Hyprland (uwsm-managed)"
+      session entry's command, with GNOME added to XDG_CURRENT_DESKTOP so
+      Chromium/Electron apps use the keyring.
     '';
   };
 

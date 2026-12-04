@@ -1,4 +1,5 @@
 [Added Associations]
+x-scheme-handler/claude=com.anthropic.Claude.desktop;
 
 [Default Applications]
 application/gzip=org.gnome.FileRoller.desktop
@@ -29,5 +30,6 @@ video/x-matroska=mpv.desktop
 video/x-msvideo=mpv.desktop
 x-scheme-handler/http=google-chrome.desktop
 x-scheme-handler/https=google-chrome.desktop
+x-scheme-handler/claude=com.anthropic.Claude.desktop
 
 [Removed Associations]

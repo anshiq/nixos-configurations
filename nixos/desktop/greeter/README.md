@@ -15,7 +15,7 @@ It replaced SDDM.
 
 Boot: greetd -> `cage` (kiosk compositor, one fullscreen window) -> Quickshell
 greeter, as the unprivileged `greeter` user. On a good password the greeter
-tells greetd to start the session (`uwsm start -e -D Hyprland hyprland.desktop`,
+tells greetd to start the session (`uwsm start -e -D Hyprland:GNOME hyprland.desktop`,
 the same thing the "Hyprland (uwsm-managed)" session entry ran under SDDM) and
 exits. Authentication goes through greetd's PAM service, which includes the
 `login` stack - so `pam_gnome_keyring` still unlocks the keyring with your

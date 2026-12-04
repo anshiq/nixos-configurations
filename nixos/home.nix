@@ -85,6 +85,9 @@ in
   home.packages = with pkgs; [
     ngrok
 
+    # Disk usage visualizer (treemap)
+    qdirstat
+
     # LSPs
     typescript-language-server
     vscode-langservers-extracted # eslint, html, css, json servers
